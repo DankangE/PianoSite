@@ -328,7 +328,7 @@ function Lessons() {
             <article key={program.id} className={cn('bg-white p-2', box, tilt[i])}>
               <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] border-2 border-b-ink">
                 {program.photo ? (
-                  <img loading="lazy" src={program.photo} alt="" className="size-full object-cover" />
+                  <img loading="lazy" src={program.photo} alt={program.alt ?? ''} className="size-full object-cover" />
                 ) : (
                   <div className="grid size-full place-items-center bg-b-mint">
                     <Guitar className="size-14" strokeWidth={1.5} />
@@ -395,7 +395,7 @@ function Stories() {
               <img
                 loading="lazy"
                 src={story.photo}
-                alt=""
+                alt={story.alt ?? ''}
                 className="aspect-[4/3] w-full rounded-[18px] border-2 border-b-ink object-cover"
               />
               <div className="flex flex-1 flex-col px-2 pt-3 pb-2">

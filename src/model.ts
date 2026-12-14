@@ -52,6 +52,7 @@ export type Program = {
   title: string
   body: string
   photo?: string
+  alt?: string
 }
 
 export type Story = {
@@ -60,6 +61,7 @@ export type Story = {
   body: string
   href: string
   photo?: string
+  alt?: string
 }
 
 export type Note = {
@@ -71,7 +73,7 @@ export const blog = 'https://blog.naver.com/lovelynpf'
 
 export const site = {
   url: 'https://lovelynpf.vercel.app',
-  title: '린피아노 & 구의음악학원 | 광진구 구의동·자양동 피아노학원',
+  title: '구의음악학원 & 린피아노 | 광진구 구의동·자양동 피아노 음악학원',
   description:
     '광진구 구의동 구의음악학원(아차산역 3번 출구)과 자양동 린피아노예요. 엄마와 딸이 함께 운영하는 피아노 전문 음악학원으로 어린이·성인 피아노, 통기타, 1인 1연습실 레슨을 해요.',
   keywords: [
@@ -91,8 +93,10 @@ export const site = {
     '통기타레슨',
   ],
   image: '/photos/practice-room.jpg',
-  updated: '2026-11-23',
+  updated: '2026-12-14',
   googleVerification: 'KTR6EME1fvmmFI2fcaWDR2UCuAjxcWSgnQFUQ1nRDdc',
+  // 네이버 서치어드바이저 > 사이트 등록 > HTML 태그 방식에서 받은 content 값을 넣어요. 비어 있으면 태그를 내보내지 않아요.
+  naverVerification: '',
 }
 
 export const brand = {
@@ -131,7 +135,7 @@ export const nav = [
 export type SectionId = (typeof nav)[number]['id']
 
 export const hero = {
-  eyebrow: '광진구 구의동·자양동 피아노 음악학원',
+  eyebrow: '구의동 구의음악학원 · 자양동 린피아노',
   title: ['처음 누른 건반이', '평생의 음악이 되도록'],
   photo: '/photos/practice-room.jpg',
   alt: '린피아노 개인 연습실의 업라이트 피아노와 이론 책상',
@@ -153,6 +157,7 @@ export const programs: readonly Program[] = [
     title: '피아노 어드벤처',
     body: '바이엘, 체르니 대신 피아노 어드벤처 교재로 배워요. 곡 옆에 적힌 짧은 이야기를 읽고, 셈여림을 아이가 직접 정해서 쳐 봐요.',
     photo: '/photos/adventure.jpg',
+    alt: '피아노 어드벤처 교재 악보, 곡 옆 이야기 칸에 직접 써 넣은 글씨',
   },
   {
     id: 'adult',
@@ -160,6 +165,7 @@ export const programs: readonly Program[] = [
     title: '성인 피아노',
     body: '어른은 치고 싶은 곡으로 시작해요. 존 필드의 녹턴 5번을 직접 골라 오신 분도 있었어요.',
     photo: '/photos/nocturne.jpg',
+    alt: '존 필드 녹턴 피아노 악보',
   },
   {
     id: 'room',
@@ -167,6 +173,7 @@ export const programs: readonly Program[] = [
     title: '내 연습실',
     body: '정해진 시간에 와서 연습실 하나를 혼자 써요. 피아노 옆 작은 책상에서 이론 공부까지 마치고 가요.',
     photo: '/photos/practice-desk.jpg',
+    alt: '1인 1연습실의 업라이트 피아노와 노란 책상',
   },
   {
     id: 'guitar',
@@ -215,6 +222,7 @@ export const stories: readonly Story[] = [
     body: '코로나 이후 오랜만에 영화파티를 다시 열었어요. 아이들이 일주일 동안 투표해서 영화를 골랐어요.',
     href: `${blog}/224132621603`,
     photo: '/photos/party-poster.jpg',
+    alt: '구의음악학원 크리스마스 영화파티 안내 포스터',
   },
   {
     date: '2022-11-23',
@@ -252,6 +260,7 @@ export const stories: readonly Story[] = [
     body: '콩쿨 상장과 베토벤 흉상 트로피가 도착했어요. 아이들이 축하 문구를 한 글자씩 색칠했어요.',
     href: `${blog}/221707520501`,
     photo: '/photos/trophies.jpg',
+    alt: '2019 전국학생 AKAS 뮤직 콩쿨 베토벤 흉상 트로피',
   },
 ]
 
@@ -260,7 +269,7 @@ export const campuses: readonly Campus[] = [
     id: 'guui',
     path: '/guui',
     name: '구의음악학원',
-    title: '구의음악학원 | 광진구 구의동 피아노학원 (아차산역)',
+    title: '구의음악학원 | 광진구 구의동 피아노 음악학원 (아차산역)',
     description:
       '광진구 구의동 아차산역 3번 출구 가까이 있는 구의음악학원이에요. 엄마가 운영하는 피아노 전문 음악학원으로 어린이와 성인 피아노를 가르쳐요. 광진초, 경복초와 가까워요.',
     intro:
@@ -286,7 +295,7 @@ export const campuses: readonly Campus[] = [
     id: 'lynn',
     path: '/lynn',
     name: '린피아노',
-    title: '린피아노 | 광진구 자양동 피아노학원',
+    title: '린피아노 | 광진구 자양동 피아노 음악학원',
     description:
       '광진구 자양동 자양골목시장 부근 린피아노예요. 딸이 운영하는 피아노 전문 음악학원으로 어린이·성인 피아노와 1인 1연습실 레슨을 해요. 자양초, 성자초와 가까워요. 카카오톡 상담도 돼요.',
     intro:
@@ -327,7 +336,7 @@ export type Fee = { course: string; hours: string; fee: string }
 export const fees = {
   campusId: 'guui' as CampusId,
   path: '/guui/fees',
-  title: '구의음악학원 강습비 (참고용) | 광진구 구의동 피아노학원',
+  title: '구의음악학원 강습비 (참고용) | 광진구 구의동 피아노 음악학원',
   description:
     '구의음악학원이 서울특별시교육청에 신고한 1개월 과정 교습비를 참고용으로 모았어요. 초급·중급·상급·고급·입시 피아노와 기타, 플룻 반의 월 교습 시간과 총교습비를 볼 수 있어요.',
   eyebrow: '참고용 강습비',
