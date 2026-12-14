@@ -105,6 +105,9 @@ export function head(page: Page) {
     ...(site.googleVerification
       ? [`<meta name="google-site-verification" content="${escape(site.googleVerification)}" />`]
       : []),
+    ...(site.naverVerification
+      ? [`<meta name="naver-site-verification" content="${escape(site.naverVerification)}" />`]
+      : []),
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="ko_KR" />`,

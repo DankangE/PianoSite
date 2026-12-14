@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { about, blog, campuses, fees, hero, nav, programs, stories } from '../src/model.ts'
+import { about, blog, campuses, fees, hero, nav, programs, site, stories } from '../src/model.ts'
 
 const problems = []
 const check = (ok, message) => ok || problems.push(message)
@@ -37,6 +37,10 @@ check(
   dates.every((d, i) => i === 0 || dates[i - 1] >= d),
   '소식은 최신순이어야 합니다',
 )
+
+for (const x of [...programs, ...stories]) check(!x.photo || x.alt, `사진 설명(alt)이 없습니다: ${x.title}`)
+for (const word of ['구의음악학원', '린피아노', '음악학원']) check(site.title.includes(word), `첫 화면 제목에 '${word}'가 없습니다`)
+check(!site.naverVerification || /^[\w-]+$/.test(site.naverVerification), `네이버 확인 코드 형식: ${site.naverVerification}`)
 
 const photos = [hero, about, ...programs, ...stories]
   .flatMap((x) => (x.photo ? [x.photo] : []))
